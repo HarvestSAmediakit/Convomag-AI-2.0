@@ -1,0 +1,10 @@
+{
+  "name": "ConvoMag AI Platform",
+  "description": "Enterprise-grade digital publishing platform with conversational AI overlays powered by PgVector and Gemini Flash.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

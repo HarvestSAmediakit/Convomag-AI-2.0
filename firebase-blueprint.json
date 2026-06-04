@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Magazine": {
+      "title": "Magazine",
+      "description": "Represents a digital publication or magazine issue.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The name of the magazine." },
+        "edition": { "type": "string", "description": "Volume or issue information." },
+        "publication_date": { "type": "string", "description": "When it was published." },
+        "created_at": { "type": "string", "format": "date-time" },
+        "url": { "type": "string", "description": "External joomag or web link." },
+        "pdf_url": { "type": "string", "description": "Internal link to uploaded PDF." },
+        "cover_url": { "type": "string", "description": "Link to cover image." },
+        "status": { "type": "string", "enum": ["ingesting", "processing", "ready", "error"] },
+        "progress": { "type": "number" },
+        "custom_domain": { "type": "string" },
+        "publisher_id": { "type": "string", "description": "Owner of the publication." }
+      },
+      "required": ["title", "created_at", "publisher_id"]
+    },
+    "MagazineChunk": {
+      "title": "Magazine Chunk",
+      "description": "A segment of text from a magazine for semantic search.",
+      "type": "object",
+      "properties": {
+        "magazine_id": { "type": "string", "description": "The ID of the parent magazine." },
+        "chunk_index": { "type": "number" },
+        "content": { "type": "string" },
+        "embedding": { "type": "array", "description": "Vector embedding (768 dimensions)." }
+      },
+      "required": ["magazine_id", "chunk_index", "content"]
+    }
+  },
+  "firestore": {
+    "/magazines/{magazineId}": {
+      "schema": "Magazine",
+      "description": "Stored magazines."
+    },
+    "/magazines/{magazineId}/chunks/{chunkId}": {
+      "schema": "MagazineChunk",
+      "description": "Chunks belonging to a magazine."
+    }
+  }
+}
